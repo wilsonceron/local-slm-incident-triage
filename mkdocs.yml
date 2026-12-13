@@ -1,0 +1,73 @@
+site_name: Local SLMs for Cyber Incident Triage
+site_url: https://wilsonceron.github.io/local-slm-incident-triage/
+site_description: >-
+  Pilot comparing local small language models (Ollama, 6 GiB GPU) with a
+  deterministic regex baseline for cyber incident triage, on 20 synthetic
+  notifications blind-labeled by six specialists.
+site_author: Wilson Ceron
+repo_name: wilsonceron/local-slm-incident-triage
+repo_url: https://github.com/wilsonceron/local-slm-incident-triage
+copyright: Copyright &copy; 2026 Wilson Ceron
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - toc.integrate
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.annotation
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: teal
+      accent: purple
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - scheme: slate
+      primary: teal
+      accent: lime
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+
+nav:
+  - Home: index.md
+  - Method: method.md
+  - Results: results.md
+  - Usage: usage.md
+  - Questionnaire: questionnaire.md
+  - Code map: api.md
+
+plugins:
+  - social
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - admonition
+  - pymdownx.arithmatex:
+      generic: true
+  - footnotes
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.mark
+  - attr_list
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/wilsonceron
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/wilson-ceron/
