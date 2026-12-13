@@ -21,8 +21,12 @@ are published. See examples/answers_example.csv for the expected format.
 
 ### `normalize_ioc(token: str)`
 
+De-obfuscates an indicator (hxxp, [.] and similar) and lowercases it for comparison.
+
 
 ### `extract_iocs_from_answer(cell: Any)`
+
+Splits a free-text questionnaire answer into a sorted list of indicators, dropping empty and "none" entries.
 
 
 ### `fleiss_kappa(matrix: List[List[str]])`
@@ -48,8 +52,12 @@ Return (items_with_majority, total_items, percent).
 
 ### `resolve_majority_vote(votes: List[str], tie_break: Optional[str]=None)`
 
+Returns the winning label from specialist votes, flagging ties and applying an optional adjudication.
+
 
 ### `process_form(csv_path: str, metadados_path: Optional[str]=None, adjudicacoes_path: Optional[str]=None, output_json: str='dataset_gold_standard.json', output_csv: str='tabela_concordancia.csv')`
+
+Builds the gold standard from questionnaire answers: majority votes, agreement metrics, gold-standard JSON and agreement CSV.
 
 
 ## `src/run_experiment.py`
@@ -64,29 +72,49 @@ The baseline runs without Ollama; unavailable models are skipped.
 
 ### `build_user_prompt(notification_text: str)`
 
+Wraps a notification text in the user prompt sent to the local model.
+
 
 ### `collect_hardware_info()`
+
+Collects environment metadata (platform, CPU, memory, GPU) recorded with the results.
 
 
 ### `normalize_ioc(token: str)`
 
+De-obfuscates an indicator (hxxp, [.] and similar) and lowercases it for comparison.
+
 
 ### `normalized_text_for_search(text: str)`
+
+Normalizes text the same way as indicators, so hallucination checks compare like with like.
 
 
 ### `is_hallucinated_ioc(ioc_raw: str, texto_original: str)`
 
+True when an extracted indicator does not appear, raw or normalized, in the original notification.
+
 
 ### `run_baseline(text: str)`
+
+Deterministic regex + keyword baseline: triage decision, category, severity and indicator extraction without any model.
 
 
 ### `query_ollama_slm(model: str, notification_text: str)`
 
+Sends one notification to a local Ollama model with JSON Schema structured output and returns the parsed prediction.
+
 
 ### `used_vram_mb()`
+
+Reports GPU memory currently in use, in megabytes, when available.
 
 
 ### `evaluate_runs(dataset: List[Dict[str, Any]], resultados_modelo: List[Dict[str, Any]])`
 
+Computes consolidated metrics for one system (baseline or model) against the gold standard.
+
 
 ### `main()`
+
+Runs the baseline first, then each reachable local model, and writes the consolidated results.
