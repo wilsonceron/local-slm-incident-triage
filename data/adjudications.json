@@ -1,0 +1,15 @@
+{
+  "INC-001": {
+    "severity": "High"
+  },
+  "INC-010": {
+    "category": "Intrusion / Attempted Intrusion",
+    "severity": "High"
+  },
+  "INC-014": {
+    "category": "Resource Abuse / Policy Violation"
+  },
+  "INC-016": {
+    "severity": "Medium"
+  }
+}
