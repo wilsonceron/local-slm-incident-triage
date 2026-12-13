@@ -41,7 +41,7 @@ nav:
   - Results: results.md
   - Usage: usage.md
   - Questionnaire: questionnaire.md
-  - Code map: api.md
+  - Code reference: api.md
 
 plugins:
   - social
