@@ -1,19 +1,92 @@
-# Code map
+# Code reference
 
-## `src/run_experiment.py`
+Functions of the experiment code, generated from the source
+docstrings and signatures.
 
-The experiment. Configuration at the top: Ollama URL (localhost), model list, temperature/seed/context, the eight categories, severities, the output JSON Schema and the system prompt. Then: environment metadata collection; IoC normalization (de-obfuscation) and hallucination check; the deterministic regex + keyword baseline (bilingual keywords, so it works on the English texts here and on the original Portuguese); local inference via Ollama with JSON Schema output; consolidated metrics; and the main run, which evaluates the baseline first and then each reachable SLM, writing `results/results.json`.
 
 ## `src/process_evaluation.py`
 
-Builds the gold standard from questionnaire answers. IoC normalization and extraction from free-text answers; Fleiss' kappa, Krippendorff's alpha (nominal and ordinal) and mean pairwise Cohen's kappa; qualified-majority and majority-vote resolution with optional adjudications; export of the gold-standard JSON (ground truth plus aggregated vote counts) and the agreement CSV.
+Reproducible pipeline for inter-rater agreement
+(Fleiss' kappa, Krippendorff's alpha nominal/ordinal and pairwise Cohen)
+and automatic generation of the gold-standard JSON from questionnaire
+answers in CSV.
 
-## Data and results
+Usage:
+    python3 src/process_evaluation.py         --csv answers.csv         --metadata data/stimuli.json         --adjudications data/adjudications.json         --output-json data/gold_standard.json         --output-csv data/agreement.csv
 
-- `data/stimuli.json` — 20 synthetic notifications with channel, original language and scenario.
-- `data/gold_standard.json` — ground truth plus aggregated, anonymized specialist vote counts.
-- `data/adjudications.json` — four documented tie-breaks.
-- `data/agreement.csv` — inter-rater agreement per variable.
-- `results/results.json` — slim environment info, hyperparameters, English system prompt and schema, metrics and 20 predictions per model.
-- `results/summary.md` — compact comparative table.
-- `examples/answers_example.csv` — tiny synthetic answers file in the expected questionnaire format.
+The answers CSV is the raw questionnaire export (one row per rater). It is
+not included in this repository: only aggregated, anonymized vote counts
+are published. See examples/answers_example.csv for the expected format.
+
+
+### `normalize_ioc(token: str)`
+
+
+### `extract_iocs_from_answer(cell: Any)`
+
+
+### `fleiss_kappa(matrix: List[List[str]])`
+
+Fleiss' kappa for N items and m raters.
+
+
+### `krippendorff_alpha(matrix: List[List[str]], level: str='nominal', ordinal_map: Optional[Dict[str, int]]=None)`
+
+Krippendorff's alpha (nominal or ordinal) for N items x m raters.
+Exact implementation following Krippendorff (2011).
+
+
+### `mean_pairwise_cohen_kappa(matrix: List[List[str]])`
+
+Mean Cohen's kappa over all m*(m-1)/2 rater pairs.
+
+
+### `qualified_majority(matrix: List[List[str]])`
+
+Return (items_with_majority, total_items, percent).
+
+
+### `resolve_majority_vote(votes: List[str], tie_break: Optional[str]=None)`
+
+
+### `process_form(csv_path: str, metadados_path: Optional[str]=None, adjudicacoes_path: Optional[str]=None, output_json: str='dataset_gold_standard.json', output_csv: str='tabela_concordancia.csv')`
+
+
+## `src/run_experiment.py`
+
+Automated cyber incident triage experiment: local small language models
+(SLMs via Ollama) vs. a deterministic regex + keyword baseline.
+
+Run from the repository root:  python3 src/run_experiment.py
+Requires a local Ollama server with the models in SLM_MODELS pulled.
+The baseline runs without Ollama; unavailable models are skipped.
+
+
+### `build_user_prompt(notification_text: str)`
+
+
+### `collect_hardware_info()`
+
+
+### `normalize_ioc(token: str)`
+
+
+### `normalized_text_for_search(text: str)`
+
+
+### `is_hallucinated_ioc(ioc_raw: str, texto_original: str)`
+
+
+### `run_baseline(text: str)`
+
+
+### `query_ollama_slm(model: str, notification_text: str)`
+
+
+### `used_vram_mb()`
+
+
+### `evaluate_runs(dataset: List[Dict[str, Any]], resultados_modelo: List[Dict[str, Any]])`
+
+
+### `main()`
